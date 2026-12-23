@@ -28,7 +28,7 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restore
-        run: dotnet restore S3Browser.slnx
+        run: dotnet restore S3Browser.slnx --locked-mode
 
       - name: Build (Debug)
         run: dotnet build S3Browser.slnx -c Debug --no-restore
