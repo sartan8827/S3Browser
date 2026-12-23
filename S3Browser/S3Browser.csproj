@@ -6,6 +6,21 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <!-- 単一 exe の publish 先 RID。lock ファイルに RID 別の依存も記録させる -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- packages.lock.json で依存パッケージのバージョンを固定する -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- CI では lock ファイルとの不一致を restore エラーにする -->
+    <RestoreLockedMode Condition="'$(CI)' == 'true'">true</RestoreLockedMode>
+    <!--
+      PublishSingleFile 時に既定で有効になる single-file アナライザーは、publish の restore にだけ
+      Microsoft.NET.ILLink.Tasks (SDK バージョン依存) を暗黙追加するため lock ファイルと不一致になる。
+      単一 exe で問題になる API (Assembly.Location 等) を使う場合は一時的に有効化して確認すること。
+    -->
+    <EnableSingleFileAnalyzer>false</EnableSingleFileAnalyzer>
   </PropertyGroup>
 
   <ItemGroup>
